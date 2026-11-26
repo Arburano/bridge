@@ -1,0 +1,11 @@
+{
+  "hooks": {
+    "BeforeTool": [
+      {
+        "matcher": "write_file|replace_file_content|edit_file",
+        "command": "C:/Users/aboba/.gemini/antigravity/scratch/cloud-pc-bridge/.venv/Scripts/python.exe C:/Users/aboba/.gemini/antigravity/scratch/cloud-pc-bridge/.agents/hooks/guard_scope.py",
+        "timeout": 30
+      }
+    ]
+  }
+}

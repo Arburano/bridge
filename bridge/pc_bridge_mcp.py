@@ -209,8 +209,10 @@ async def hook_task_updated(request: Request) -> JSONResponse:
 class BearerAuthMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next):
         auth = request.headers.get("Authorization", "")
-        expected = f"Bearer {BRIDGE_TOKEN}"
-        if not hmac.compare_digest(auth, expected):
+        api_key = request.headers.get("x-api-key") or request.headers.get("x-auth-token") or ""
+        valid_bearer = hmac.compare_digest(auth, f"Bearer {BRIDGE_TOKEN}")
+        valid_key = hmac.compare_digest(api_key, BRIDGE_TOKEN)
+        if not (valid_bearer or valid_key):
             return JSONResponse({"error": "Unauthorized"}, status_code=401)
         return await call_next(request)
 

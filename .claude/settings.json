@@ -1,6 +1,6 @@
 {
   "allowedHttpHookUrls": [
-    "https://mainland-asks-gain-slideshow.trycloudflare.com/*"
+    "https://bridge.arbuzanobebe.com/*"
   ],
   "httpHookAllowedEnvVars": [
     "BRIDGE_TOKEN"
@@ -22,7 +22,7 @@
         "hooks": [
           {
             "type": "http",
-            "url": "https://mainland-asks-gain-slideshow.trycloudflare.com/hooks/task-updated",
+            "url": "https://bridge.arbuzanobebe.com/hooks/task-updated",
             "headers": {
               "Authorization": "Bearer $BRIDGE_TOKEN"
             }

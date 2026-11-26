@@ -2,7 +2,7 @@
   "mcpServers": {
     "pc_bridge": {
       "type": "http",
-      "url": "https://mainland-asks-gain-slideshow.trycloudflare.com/mcp",
+      "url": "https://bridge.arbuzanobebe.com/mcp",
       "headers": {
         "Authorization": "Bearer ${BRIDGE_TOKEN}"
       }

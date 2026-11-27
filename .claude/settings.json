@@ -1,6 +1,6 @@
 {
   "allowedHttpHookUrls": [
-    "https://bridge.arbuzanobebe.com/*"
+    "https://desktop-nph32th.tail489e02.ts.net/*"
   ],
   "httpHookAllowedEnvVars": [
     "BRIDGE_TOKEN"
@@ -22,7 +22,7 @@
         "hooks": [
           {
             "type": "http",
-            "url": "https://bridge.arbuzanobebe.com/hooks/task-updated",
+            "url": "https://desktop-nph32th.tail489e02.ts.net/hooks/task-updated",
             "headers": {
               "Authorization": "Bearer $BRIDGE_TOKEN"
             }

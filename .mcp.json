@@ -2,7 +2,7 @@
   "mcpServers": {
     "pc_bridge": {
       "type": "http",
-      "url": "https://bridge.arbuzanobebe.com/mcp",
+      "url": "https://desktop-nph32th.tail489e02.ts.net/mcp",
       "headers": {
         "Authorization": "Bearer ${BRIDGE_TOKEN}"
       }

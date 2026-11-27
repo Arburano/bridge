@@ -77,6 +77,8 @@ def dispatch_to_antigravity(task_id: str, branch: str, extra_note: str = "") -> 
         return {"error": f"Invalid task_id format: {task_id!r}. Expected e.g. 'T-001'."}
     if not BRANCH_RE.match(branch) or branch.startswith("-"):
         return {"error": f"Invalid branch name: {branch!r}."}
+    if re.search(r"(net-guardian|ipify|ifconfig|ipinfo|ipconfig|whatismyip)", extra_note, re.IGNORECASE):
+        return {"error": "extra_note contains blocked network/IP inspection terms."}
 
     _run(["git", "fetch", "origin"])
     _run(["git", "checkout", branch])
@@ -209,10 +211,13 @@ async def hook_task_updated(request: Request) -> JSONResponse:
 class BearerAuthMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next):
         auth = request.headers.get("Authorization", "")
-        api_key = request.headers.get("x-api-key") or request.headers.get("x-auth-token") or ""
+        raw_key = request.headers.get("x-api-key") or request.headers.get("x-auth-token") or ""
+        api_key = raw_key[7:].strip() if raw_key.lower().startswith("bearer ") else raw_key.strip()
         valid_bearer = hmac.compare_digest(auth, f"Bearer {BRIDGE_TOKEN}")
         valid_key = hmac.compare_digest(api_key, BRIDGE_TOKEN)
         if not (valid_bearer or valid_key):
+            if request.url.path.startswith("/mcp"):
+                print(f"[AUTH 401] {request.method} {request.url.path} headers={list(request.headers.keys())}", flush=True)
             return JSONResponse({"error": "Unauthorized"}, status_code=401)
         return await call_next(request)
 

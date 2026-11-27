@@ -77,7 +77,7 @@ def dispatch_to_antigravity(task_id: str, branch: str, extra_note: str = "") -> 
         return {"error": f"Invalid task_id format: {task_id!r}. Expected e.g. 'T-001'."}
     if not BRANCH_RE.match(branch) or branch.startswith("-"):
         return {"error": f"Invalid branch name: {branch!r}."}
-    if re.search(r"(net-guardian|ipify|ifconfig|ipinfo|ipconfig|whatismyip)", extra_note, re.IGNORECASE):
+    if re.search(r"(net-guardian|vpn|sing-box|tailscale|cloudflared|ipify|ifconfig|ipinfo|ipconfig|whatismyip)", extra_note, re.IGNORECASE):
         return {"error": "extra_note contains blocked network/IP inspection terms."}
 
     _run(["git", "fetch", "origin"])
